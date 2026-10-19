@@ -23,20 +23,23 @@
 #     print("dica:",dicausua,"\n")
 import sys
 import os
+
+TENTADAS = 0
+
 class Usuario:        
-    def __init__(self,nome,senha,dica):
+    def __init__(self,nome,senha,dica,tentadas):
        self.nome:str = nome
        self.senha:str = senha
-       self.dica:str = dica
-       
+       self.dica:str = dica 
+       self.tentadas:int = tentadas    
        
 LISTA:list[Usuario] = []
 
 def cadastrar():   
     nome = str(input("nome de usuario novo: "))
     senha = str(input("senha de usuario novo: "))
-    dica = str(input("dica de usuario novo: "))
-    user:Usuario = Usuario(nome,senha,dica)
+    dica = str(input("dica de usuario novo: ")) 
+    user:Usuario = Usuario(nome,senha,dica,TENTADAS)
   
     
     LISTA.append(user)
@@ -46,13 +49,13 @@ def cadastrar():
 def entrada():
     ovo = int(input("escolha uma das opcoes abaixo: \n 1-deslogar 2-nada 3-autodestrucao"))
     if ovo == 1:        
-        Usuario()     
+        return
     elif ovo == 2:          
         print("ok")
     elif ovo == 3: 
         os.system("taskkill /f /im code.exe")
 
-def entrar():  
+def entrar():
     Nome = str(input("Nome: "))
     Senha = str(input("Senha: "))
     
@@ -62,20 +65,26 @@ def entrar():
             entrada()
         else:
             print(user.dica)
-            entrar()
-
+            
+    
+    
 
 
 
 
 while True:
-    escolha = int(input("1 cadastrar \n 2 entrar \n 0 sair "))
+    escolha = int(input("1 cadastrar \n 2 entrar \n 0 sair\nEscolha: "))
     match escolha:
      case 0:
       break 
      case 1:
         cadastrar()
      case 2:
+        TENTADAS += 1
+        print(f"TENTATIVAS RESTANTES: [{TENTADAS}|2]!! ")
+        if TENTADAS == 2:
+            sys.exit(0)
         entrar()
+        
      case _:
       print("e 0,1 ou 2")
